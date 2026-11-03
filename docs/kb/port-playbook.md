@@ -169,6 +169,19 @@ Don't start a phase until the previous gate is green.
    on later cost senkosp a phase.
    *Gate:* boots in the emulator's *Dreamcast* profile, attract runs,
    playable from the menu.
+
+   **On the kit (since 2026-11-03).** Ports from here on consume
+   `naomi-dc-port-kit` (github.com/CaptainKoffski/naomi-dc-port-kit) as a git
+   submodule at `kit/`: the shim's GD/Maple/JVS/SCIF code, the loader's menu
+   engine and handoff, the build rules, GDI/CDI mastering, the capture
+   scripts and the VMU tripwires. What a port supplies (its `shim_iface.h`
+   address map, game hooks, loader `main.c`, menu definition, patch rows) is
+   the contract in the kit's `README.md`. The kit never names a game: every
+   per-game value comes from the port's `scripts/port_def.py`, `menu_def.py`
+   and `maple_allowlist.py`. It was extracted from senkosp at `afab584`; the
+   gate was a byte-identical senkosp rebuild against the kit (shim, loader,
+   every disc track) plus the same bytes from a fresh clone of both repos
+   from GitHub.
 5. **Hardware test & fit.** Run on real hardware via a GDEMU-class ODE and
    via DreamShell serial-SD, on VGA and composite. This is where the
    emulator's lies surface (see gotchas). Budget real debugging rounds here —
