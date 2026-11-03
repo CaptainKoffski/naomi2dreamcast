@@ -181,7 +181,9 @@ Don't start a phase until the previous gate is green.
    and `maple_allowlist.py`. It was extracted from senkosp at `afab584`; the
    gate was a byte-identical senkosp rebuild against the kit (shim, loader,
    every disc track) plus the same bytes from a fresh clone of both repos
-   from GitHub.
+   from GitHub. Files this playbook cites as `senkosp/scripts/...`,
+   `senkosp/shims/src/gd_sys.c`, `senkosp/loader/naomi_crc.c` etc. that
+   moved now live at the same relative path in the kit (`kit/...`).
 5. **Hardware test & fit.** Run on real hardware via a GDEMU-class ODE and
    via DreamShell serial-SD, on VGA and composite. This is where the
    emulator's lies surface (see gotchas). Budget real debugging rounds here —
